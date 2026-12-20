@@ -3,212 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tomislav Sertic — Full-Stack Alchemist</title>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <title>Tomislav Sertic | Portfolio 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@300;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #050505;
-            --accent: #9d81ff; /* Ethereal Violet */
-            --text: #e0e0e0;
-            --muted: #666;
-            --radius: 2px;
+            --pop-pink: #FF69B4;
+            --pop-cyan: #00DBFF;
+            --pop-yellow: #FFEA00;
+            --pop-purple: #B026FF;
+            --bg-light: #FFF9FC;
+            --text-dark: #1A1A1A;
+            --border-radius: 10px;
+            --panel-border: 3px solid var(--text-dark);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
-
+        * { box-sizing: border-box; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         body {
-            background-color: var(--bg-deep);
-            color: var(--text);
-            font-family: 'EB Garamond', serif;
-            line-height: 1.4;
-            overflow-x: hidden;
-            letter-spacing: -0.01em;
-        }
-
-        /* Experimental Single Column Layout */
-        main {
-            max-width: 700px;
+            font-family: 'Saira Extra Condensed', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            border-left: 1px solid rgba(157, 129, 255, 0.1);
-            border-right: 1px solid rgba(157, 129, 255, 0.1);
+            max-width: 900px;
+            line-height: 1.1;
+            overflow-x: hidden;
+            border-left: var(--panel-border);
+            border-right: var(--panel-border);
+            background-image: url('assets/svg/plus-cross-grid.svg');
+            background-size: 120px;
+            background-attachment: fixed;
         }
 
-        section {
-            padding: 80px 40px;
+        h1, h2, h3 { text-transform: uppercase; font-weight: 800; margin: 0; }
+        a { text-decoration: none; color: inherit; }
+
+        /* DECORATION */
+        .deco-blob {
+            position: fixed; z-index: -1; opacity: 0.12; pointer-events: none;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--pop-yellow);
+            border-bottom: var(--panel-border);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 20px;
+        }
+        nav .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        nav .links { display: flex; gap: 15px; }
+        nav a:hover { color: var(--pop-pink); transform: translateY(-2px); }
+
+        /* HERO SECTION */
+        #hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: white;
+            border-bottom: var(--panel-border);
             position: relative;
             overflow: hidden;
         }
-
-        /* Each section different background */
-        #hero { background-color: #030303; }
-        #about { background-color: #08070b; }
-        #projects { background-color: #060909; }
-        #generator { background-color: #0a0a0d; }
-        #contact { background-color: #050407; }
-        #footer { background-color: #020202; }
-
-        .bg-svg {
-            position: absolute;
-            z-index: -1;
-            opacity: 0.08;
-            pointer-events: none;
+        .hero-img-container {
+            width: 180px; height: 180px;
+            margin: 0 auto 20px;
+            border: var(--panel-border);
+            border-radius: 50%;
+            overflow: hidden;
+            background: #eee;
         }
+        .hero-img-container img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(100%);
+        }
+        .hero-img-container:hover img { filter: grayscale(0%); scale: 1.05; }
+        
+        .hero-title { font-size: 5rem; line-height: 0.85; margin-bottom: 10px; color: var(--pop-purple); }
+        .hero-subtitle { font-size: 1.8rem; font-weight: 500; margin-bottom: 25px; }
+        
+        .btn-group { display: flex; justify-content: center; gap: 10px; }
+        .btn {
+            padding: 8px 24px; font-size: 1.4rem; font-weight: 700;
+            border: var(--panel-border); border-radius: var(--border-radius);
+            cursor: pointer; text-transform: uppercase;
+        }
+        .btn-primary { background: var(--pop-cyan); box-shadow: 4px 4px 0px var(--text-dark); }
+        .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--text-dark); }
+        .btn-secondary { background: transparent; }
+        .btn-secondary:hover { background: rgba(0,0,0,0.05); }
 
-        /* Navigation */
-        .pill-nav {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(20, 20, 20, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 50px;
-            border: 1px solid var(--accent);
-            z-index: 100;
-            display: flex;
+        /* DASHBOARD SECTIONS */
+        section {
+            padding: 40px 20px;
+            border-bottom: var(--panel-border);
+            background: white;
+        }
+        .section-header {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 30px;
+        }
+        .section-header h2 { font-size: 3rem; background: var(--pop-yellow); padding: 0 10px; }
+
+        /* SKILLS WORD CLOUD */
+        .skills-cloud {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            align-items: center; gap: 10px; padding: 20px 0;
+        }
+        .skill-tag {
+            font-weight: 700; text-transform: uppercase;
+            padding: 2px 8px; border: 1px solid transparent;
+        }
+        .skill-tag:hover { border-color: var(--text-dark); background: var(--pop-cyan); border-radius: 4px; }
+
+        /* PROJECT GRID & FILTER */
+        .filter-bar {
+            margin-bottom: 30px; display: flex; flex-direction: column; gap: 15px;
+            background: #f0f0f0; padding: 15px; border-radius: var(--border-radius);
+            border: 2px solid var(--text-dark);
+        }
+        .filter-top { display: flex; gap: 10px; }
+        #search-input {
+            flex: 1; padding: 10px; border: 2px solid var(--text-dark);
+            border-radius: 5px; font-family: inherit; font-size: 1.2rem;
+        }
+        .tag-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+        .tag-btn {
+            padding: 4px 10px; border: 1px solid var(--text-dark);
+            border-radius: 20px; cursor: pointer; font-weight: 600; background: white;
+        }
+        .tag-btn.active { background: var(--pop-pink); color: white; }
+        .counter { font-weight: 700; font-size: 1.1rem; text-align: right; }
+
+        .project-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            position: relative; border: var(--panel-border);
+            border-radius: var(--border-radius); aspect-ratio: 4/3;
+            overflow: hidden; background: #eee;
+        }
+        .project-card img { width: 100%; height: 100%; object-fit: cover; }
+        .project-overlay {
+            position: absolute; inset: 0; background: var(--pop-cyan);
+            padding: 20px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            opacity: 0; transform: translateY(100%);
+        }
+        .project-card:hover .project-overlay { opacity: 1; transform: translateY(0); }
+        .project-overlay h3 { font-size: 2rem; margin-bottom: 10px; }
+        .project-overlay p { font-size: 1.1rem; margin-bottom: 15px; font-weight: 500; }
+        .project-links { display: flex; gap: 10px; }
+        .project-links a { font-weight: 700; text-decoration: underline; }
+
+        /* AI GENERATION SECTION */
+        .ai-banner {
+            background: var(--pop-purple); color: white; padding: 50px 20px;
+            text-align: center; border-bottom: var(--panel-border);
+        }
+        .ai-banner h2 { font-size: 3.5rem; margin-bottom: 15px; color: var(--pop-yellow); }
+        .ai-banner p { font-size: 1.5rem; max-width: 600px; margin: 0 auto 25px; }
+        .ai-date { font-weight: 800; font-size: 1.2rem; display: block; margin-bottom: 15px; }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 15px;
         }
-        .pill-nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            transition: 0.3s;
+        .contact-item {
+            padding: 20px; border: var(--panel-border); border-radius: var(--border-radius);
+            text-align: center; font-weight: 700; font-size: 1.4rem;
         }
-        .pill-nav a:hover { color: var(--accent); }
+        .contact-item:hover { background: var(--pop-yellow); transform: rotate(2deg); }
 
-        /* Custom Cursor */
-        #cursor {
-            width: 20px;
-            height: 20px;
-            border: 1px solid var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s;
-            mix-blend-mode: difference;
+        /* FOOTER */
+        footer {
+            position: sticky; bottom: 0; background: var(--text-dark); color: white;
+            padding: 8px 20px; display: flex; justify-content: space-between;
+            font-size: 0.9rem; letter-spacing: 1px; z-index: 100;
         }
 
-        /* Hero Styling */
-        .monogram {
-            font-size: 8rem;
-            font-weight: 700;
-            line-height: 1;
-            display: inline-block;
-            border: 8px solid var(--accent);
-            padding: 20px;
-            margin-bottom: 2rem;
-            color: var(--accent);
-        }
-        h1 { font-size: 3rem; margin-bottom: 1rem; }
-        .tagline { font-style: italic; color: var(--muted); margin-bottom: 2rem; }
-        
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn {
-            background: var(--accent);
-            color: #000;
-            padding: 12px 24px;
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            border: none;
-            display: inline-block;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn:hover { box-shadow: 0 0 20px var(--accent); }
-
-        /* About & Skills */
-        .bio { font-size: 1.3rem; margin-bottom: 2rem; text-align: justify; }
-        .skill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-        .skill-tag {
-            border: 1px solid rgba(157, 129, 255, 0.3);
-            padding: 4px 12px;
-            font-size: 0.85rem;
-            color: var(--accent);
-        }
-
-        /* Projects Filter */
-        .filter-bar { margin-bottom: 40px; }
-        #search {
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid var(--accent);
-            color: var(--text);
-            padding: 10px 0;
-            font-family: inherit;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            outline: none;
-        }
-        .tag-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-        .tag-btn {
-            background: transparent;
-            border: 1px solid var(--muted);
-            color: var(--muted);
-            padding: 2px 10px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-        .tag-btn.active { border-color: var(--accent); color: var(--accent); }
-
-        /* Project Cards */
-        .project-grid { display: grid; gap: 40px; }
-        .card {
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 20px;
-            transition: 0.4s;
-        }
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            filter: grayscale(1) contrast(1.2);
-            border: 3px solid var(--accent);
-            margin-bottom: 15px;
-            transition: 0.4s;
-        }
-        .card:hover img { filter: grayscale(0); transform: translateY(-5px); }
-        .card h3 { font-size: 1.8rem; margin-bottom: 5px; }
-        .card p { color: var(--muted); margin-bottom: 15px; font-size: 0.95rem; }
-        .tech-stack { font-size: 0.75rem; color: var(--accent); margin-bottom: 10px; }
-
-        /* Self-Gen Section */
-        .regen-banner {
-            border: 2px dashed var(--accent);
-            padding: 40px;
-            text-align: center;
-        }
-        .regen-date { font-size: 3rem; color: var(--accent); opacity: 0.5; }
-
-        /* Contact */
-        .contact-email {
-            font-size: clamp(2rem, 10vw, 5rem);
-            font-weight: 700;
-            display: block;
-            word-break: break-all;
-            margin: 40px 0;
-            text-decoration: none;
-            color: var(--text);
-            transition: color 0.3s;
-        }
-        .contact-email:hover { color: var(--accent); }
-
-        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(157, 129, 255, 0.1); }
+        /* UTILS */
+        .compact-note { font-style: italic; font-size: 1rem; opacity: 0.8; margin-top: -20px; margin-bottom: 30px; display: block; }
+        .divider { width: 100%; height: 20px; object-fit: cover; display: block; margin: 0; border: none; }
 
         @media (max-width: 600px) {
-            main { border: none; }
-            section { padding: 40px 20px; }
-            .monogram { font-size: 5rem; }
+            .hero-title { font-size: 3.5rem; }
+            .project-grid { grid-template-columns: 1fr; }
         }
 
-        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
-        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        [data-animate] { opacity: 0; transform: translateY(30px); }
+        .in-view { opacity: 1; transform: translateY(0); }
     </style>
 <style id="safety-override">
 *[class*="fade"],*[class*="anim"],*[class*="hidden"],*[class*="reveal"],*[class*="slide"] {
@@ -219,258 +203,246 @@
 </head>
 <body>
 
-    <div id="cursor"></div>
+    <img src="assets/svg/blob-organic-teal.svg" class="deco-blob" id="blob-1" style="top: 10%; right: -5%; width: 300px;">
+    <img src="assets/svg/blob-organic-purple.svg" class="deco-blob" id="blob-2" style="bottom: 20%; left: -10%; width: 400px;">
 
-    <nav class="pill-nav">
-        <a href="#hero">Origin</a>
-        <a href="#projects">Echoes</a>
-        <a href="#contact">Signal</a>
+    <nav>
+        <div class="logo">T.SERTIC.2026</div>
+        <div class="links">
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Chat</a>
+        </div>
     </nav>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero">
-            <img src="assets/svg/starburst-radial.svg" class="bg-svg" style="top:-10%; right:-20%; width:500px;">
-            <div class="scroll-reveal">
-                <div class="monogram">TS</div>
-                <h1>Tomislav Sertic</h1>
-                <p class="tagline">The architect of systems hidden in plain sight.</p>
-                <div class="btn-group">
-                    <a href="https://github.com/tsertic" class="btn">Omniscience (GitHub)</a>
-                    <a href="https://linkedin.com/in/tomislav-sertic" class="btn">Linkages (LinkedIn)</a>
-                    <a href="mailto:tsertic5@gmail.com" class="btn">Communicate</a>
-                </div>
-            </div>
-        </section>
+    <section id="hero">
+        <div class="hero-img-container">
+            <img src="assets/images/portrait.webp" alt="Tomislav Sertic" onerror="this.parentElement.innerHTML='<div style=\'height:100%; display:flex; align-items:center; justify-content:center; font-size:4rem; font-weight:800; color:var(--pop-pink)\'>TS</div>'">
+        </div>
+        <h1 class="hero-title">FULL-STACK<br>SYSTEM ARCHITECT</h1>
+        <p class="hero-subtitle">Engineering complex enterprise solutions from Zagreb, Croatia. Bridging legacy systems with modern innovation.</p>
+        <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">See Experiments</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </section>
 
-        <!-- About Section -->
-        <section id="about">
-            <img src="assets/svg/spiral-fibonacci.svg" class="bg-svg" style="bottom:5%; left:-10%; width:300px;">
-            <div class="scroll-reveal">
-                <p class="bio">
-                    Based in the shadows of Zagreb, I weave digital tapestries for global monoliths like Saudi Aramco and the European Space Agency. By day, I calibrate the Archibus IWMS machinery, merging the iron of legacy SQL and Java with the ethereal grace of React. By night, I distill complexity into elegant scripts and AI experiments.
+    <img src="assets/svg/divider-zigzag.svg" class="divider" alt="">
+
+    <section id="about" data-animate>
+        <div class="section-header">
+            <h2>The Dossier</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px;">
+            <div>
+                <p style="font-size: 1.4rem; font-weight: 500;">
+                    I'm a full-stack developer currently architecting software for heavy hitters like <strong>Saudi Aramco</strong>, the <strong>European Space Agency (ESA)</strong>, and the <strong>European Court of Justice</strong> via Arctis d.o.o. 
+                    I specialize in the Archibus IWMS platform, where I mix SQL optimization, Java backends, and modern React frontends to manage the world's most complex facilities.
                 </p>
-                <p class="bio" style="font-size: 1rem; opacity: 0.7;">
-                    Anja and Eevee remain my primary tethers to the physical dimension.
+                <p style="font-size: 1.2rem;">
+                    When I'm not untangling enterprise legacy code, I'm building high-speed Next.js sites or experimenting with AI. I live in Zagreb with my daughter Anja and our dog Eevee, probably thinking about basketball or chess.
                 </p>
-                <div class="skill-grid">
-                    <span class="skill-tag">TypeScript</span>
-                    <span class="skill-tag">Next.js</span>
-                    <span class="skill-tag">C#</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">AI Integration</span>
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">Figma</span>
-                </div>
             </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <img src="assets/svg/network-nodes-graph.svg" class="bg-svg" style="top:20%; right:-5%; width:400px;">
-            <div class="scroll-reveal">
-                <h2>Observed Entities</h2>
-                <p style="margin-bottom: 20px; font-style: italic; opacity: 0.6;">Fragments of side-work, personal utility scripts, and digital artifacts. Enterprise monoliths remain classified.</p>
-                
-                <div class="filter-bar">
-                    <input type="text" id="search" placeholder="Seek a project or technology...">
-                    <div class="tag-filters" id="tag-container">
-                        <button class="tag-btn active" data-tag="all">All Fragments</button>
-                    </div>
-                    <div id="counter" style="font-size: 0.8rem; opacity: 0.5;"></div>
-                </div>
-
-                <div class="project-grid" id="project-list">
-                    <!-- Project data injected here -->
-                </div>
+            <div class="skills-cloud" id="word-cloud">
+                <!-- JS will populate with varied font sizes -->
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Self-Generating Section -->
-        <section id="generator">
-            <div class="scroll-reveal">
-                <div class="regen-banner">
-                    <img src="assets/svg/infinity-loop-outline.svg" style="width:50px; margin-bottom:20px; filter: invert(1);">
-                    <h3>The Temporal Shift</h3>
-                    <p class="tagline">"Every day, the Void breathes life into a new form. This layout exists only for this rotation of the Earth."</p>
-                    <div class="regen-date">2026.12.18</div>
-                    <a href="history/" class="btn" style="margin-top: 20px;">Traverse the Archives →</a>
-                </div>
+    <section id="projects">
+        <div class="section-header">
+            <h2>Side Lab</h2>
+        </div>
+        <span class="compact-note">Enterprise work is under NDA. These are the hobby scripts, AI toys, and client sites I build after hours.</span>
+
+        <div class="filter-bar">
+            <div class="filter-top">
+                <input type="text" id="search-input" placeholder="Search project or technology...">
+                <div class="counter" id="project-counter">Showing 0 of 0 projects</div>
             </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <img src="assets/svg/particle-burst-radial.svg" class="bg-svg" style="bottom:-10%; left:-10%; width:600px;">
-            <div class="scroll-reveal">
-                <h2>Project a signal into the dark:</h2>
-                <a href="mailto:tsertic5@gmail.com" class="contact-email">tsertic5@gmail.com</a>
-                <div class="btn-group">
-                    <a href="https://instagram.com/tsertic5" class="btn">Visuals</a>
-                    <a href="https://www.tsertic.dev" class="btn">The Portal</a>
-                </div>
+            <div class="tag-filters" id="tag-cloud">
+                <button class="tag-btn active" data-tag="all">All</button>
             </div>
-        </section>
+        </div>
 
-        <!-- Footer -->
-        <footer id="footer">
-            <p>© 2026 Tomislav Sertic. Transmission terminated. 🌘</p>
-        </footer>
-    </main>
+        <div class="project-grid" id="project-container">
+            <!-- Projects injected via JS -->
+        </div>
+    </section>
+
+    <div class="ai-banner" data-animate>
+        <span class="ai-date">VERSION: 2026-12-20</span>
+        <h2>DIGITALLY REBORN EVERY DAY.</h2>
+        <p>This portfolio is a living organism. Every 24 hours, an AI architect redesigns the entire aesthetic from scratch. No two days look the same.</p>
+        <a href="history/" class="btn btn-primary" style="background: var(--pop-yellow); color: var(--text-dark);">Explore the Archive →</a>
+    </div>
+
+    <section id="contact" data-animate>
+        <div class="section-header">
+            <h2>Say Hello</h2>
+        </div>
+        <div class="contact-grid">
+            <a href="mailto:tsertic5@gmail.com" class="contact-item" style="border-color: var(--pop-pink);">Email</a>
+            <a href="https://github.com/tsertic" class="contact-item" style="border-color: var(--pop-cyan);">Github</a>
+            <a href="https://linkedin.com/in/tomislav-sertic" class="contact-item" style="border-color: var(--pop-purple);">LinkedIn</a>
+            <a href="https://instagram.com/tsertic5" class="contact-item" style="border-color: var(--pop-yellow);">Instagram</a>
+        </div>
+    </section>
+
+    <footer>
+        <div>TOMISLAV SERTIC &copy; 2026</div>
+        <div>ZAGREB, HRVATSKA</div>
+    </footer>
 
     <script>
         const projectData = {
   "projects": [
     {
       "name": "Manage Landing Page",
-      "description": "Responsive design for an imaginary management firm.",
+      "description": "Responsive landing page for an imaginary 'Manage' company.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/54a81664cc61e85990647d4a292a38355e272475-1856x936.png",
       "tech": ["Next.js", "Typescript", "TailwindCSS"],
-      "live": "https://manage-landing-page-seven-theta.vercel.app/"
+      "live": "https://manage-landing-page-seven-theta.vercel.app/",
+      "repo": "https://github.com/tsertic/manage_landing_page/tree/master"
     },
     {
-      "name": "Hrvatska Esport Inicijativa",
-      "description": "Digital hub for the Croatian esports community.",
+      "name": "Esport Inicijativa",
+      "description": "Official portal for the Croatian Esports Initiative.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/d7d8411c9ca5605e91516d8ca6da37f1a5a35d92-600x302.png",
       "tech": ["Next.js", "SCSS", "Sanity", "Javascript"],
-      "live": "https://www.esportinicijativa.hr/"
+      "live": "https://www.esportinicijativa.hr/",
+      "repo": "https://github.com/tsertic/hei_v2"
     },
     {
       "name": "Pinky Delights Bakery",
-      "description": "Interactive 3D web experience utilizing Three.js.",
+      "description": "Interactive 3D Web Experience with a rotating donut model.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/9c3a623fc9e77bab5c2b31ebb307e059916d3835-1000x536.png",
       "tech": ["Typescript", "TailwindCSS", "Three.js", "Next.js"],
-      "live": null
+      "live": null,
+      "repo": "https://github.com/tsertic/pinky-delights-bakery"
     },
     {
-      "name": "haiku AI streamer script",
-      "description": "AI-driven console utility generating markdown haikus.",
+      "name": "Haiku AI Streamer",
+      "description": "Node.js console tool generating poems using local or cloud AI models.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/32f2e0268a9fe542d8047c8531c289762ab4dc01-1712x896.png",
-      "tech": ["Node.js", "AI", "Ollama"],
-      "live": null
+      "tech": ["Node.js", "AI - Ollama", "AI - ChatGpt"],
+      "live": null,
+      "repo": "https://github.com/tsertic/haiku-ai-streamer-script"
     },
     {
-      "name": "The Vixa Website",
-      "description": "Modern rental platform for vacation sanctuaries.",
+      "name": "The Vixa",
+      "description": "Premium vacation rental platform with seamless UX.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/dd745de3166bd404a304ced44431b3807438e951-1200x603.png",
       "tech": ["Typescript", "TailwindCSS", "Next.js", "Sanity"],
-      "live": "https://www.the-vixa.com/hr"
+      "live": "https://www.the-vixa.com/hr",
+      "repo": "https://github.com/tsertic/TheViksaWebsite"
     },
     {
       "name": "Pokémon AI Debate",
-      "description": "A battle of wits between OpenAI and Anthropic LLMs.",
+      "description": "Battle of the bots: GPT-4o vs Claude on Pokémon superiority.",
       "image": "https://cdn.sanity.io/images/pf6wp37f/production/cc01144c22251187e40bc42bb3408413a6c8c141-1200x645.png",
       "tech": ["Express.js", "React", "AI", "Node.js"],
-      "live": null
+      "live": null,
+      "repo": "https://github.com/tsertic/pokemon-ai-debate"
     },
     {
-      "name": "Directory Structure Scanner",
-      "description": "Visualize folder hierarchies through a web-based UI.",
-      "image": "https://cdn.sanity.io/images/pf6wp37f/production/41b2577b2c7b14ba62b8f24747fce95eb2dca141-1200x542.png",
-      "tech": ["Python", "Gradio"],
-      "live": null
-    },
-    {
-        "name": "Where in the world",
-        "description": "Explore nations via REST API with dark mode and infinite scroll.",
-        "image": "https://cdn.sanity.io/images/pf6wp37f/production/a40662bb7d8a672a19db9c1c7669a395941abc84-600x301.png",
-        "tech": ["Typescript", "Redux", "Next.js"],
-        "live": "https://where-in-the-world-drab.vercel.app/"
-    },
-    {
-        "name": "LLaVA Image Analyzer",
-        "description": "Multimodal AI system for visual recognition.",
-        "image": "https://cdn.sanity.io/images/pf6wp37f/production/23234234d818f39a265c9a56d425f4aa569c1c1b-1344x832.png",
-        "tech": ["React", "AI", "Ollama"],
-        "live": null
+      "name": "LLaVA Image Analyzer",
+      "description": "AI-powered vision tool using local multimodal models.",
+      "image": "https://cdn.sanity.io/images/pf6wp37f/production/23234234d818f39a265c9a56d425f4aa569c1c1b-1344x832.png",
+      "tech": ["React", "Typescript", "AI - Ollama"],
+      "live": null,
+      "repo": "https://github.com/tsertic/llava-image-analyzer-react"
     }
-  ]
+  ],
+  "skills": ["JavaScript", "TypeScript", "C#", "Python", "React", "Next.js", "Tailwind CSS", "SCSS", "Node.js", "Express", ".NET Core", "SQL", "MongoDB", "Sanity", "RESTful API", "AI Integration", "Figma", "Archibus"]
 };
 
-        // Render Projects
-        const list = document.getElementById('project-list');
-        const tagContainer = document.getElementById('tag-container');
-        const allTags = new Set();
-
-        projectData.projects.forEach(p => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.dataset.tags = p.tech.join(',').toLowerCase();
-            card.dataset.name = p.name.toLowerCase();
-            card.innerHTML = `
-                <img src="${p.image}" alt="${p.name}">
-                <div class="tech-stack">${p.tech.join(' / ')}</div>
-                <h3>${p.name}</h3>
-                <p>${p.description}</p>
-                <div class="btn-group">
-                    ${p.live ? `<a href="${p.live}" class="btn" style="padding: 5px 12px; font-size: 0.6rem;">Visit</a>` : ''}
-                </div>
-            `;
-            list.appendChild(card);
-            p.tech.forEach(t => allTags.add(t));
+        // Skill Word Cloud
+        const cloud = document.getElementById('word-cloud');
+        projectData.skills.forEach(s => {
+            const span = document.createElement('span');
+            span.className = 'skill-tag';
+            span.innerText = s;
+            span.style.fontSize = `${0.8 + Math.random() * 1.5}rem`;
+            cloud.appendChild(span);
         });
 
+        // Projects Filter logic
+        const container = document.getElementById('project-container');
+        const tagsBox = document.getElementById('tag-cloud');
+        const counter = document.getElementById('project-counter');
+        const search = document.getElementById('search-input');
+        
+        let allTags = new Set();
+        
+        function renderProjects(filterTag = 'all', filterText = '') {
+            container.innerHTML = '';
+            let count = 0;
+            projectData.projects.forEach(p => {
+                const matchesTag = filterTag === 'all' || p.tech.includes(filterTag);
+                const matchesText = p.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                                  p.tech.some(t => t.toLowerCase().includes(filterText.toLowerCase()));
+                
+                if(matchesTag && matchesText) {
+                    count++;
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                        <img src="${p.image}" alt="${p.name}">
+                        <div class="project-overlay">
+                            <h3>${p.name}</h3>
+                            <p>${p.description}</p>
+                            <div class="project-links">
+                                ${p.live ? `<a href="${p.live}" target="_blank">Live</a>` : ''}
+                                <a href="${p.repo}" target="_blank">GitHub</a>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+            counter.innerText = `Showing ${count} of ${projectData.projects.length} projects`;
+        }
+
+        // Collect all tags
+        projectData.projects.forEach(p => p.tech.forEach(t => allTags.add(t)));
         allTags.forEach(tag => {
             const btn = document.createElement('button');
             btn.className = 'tag-btn';
-            btn.textContent = tag;
-            btn.onclick = () => filterByTag(tag, btn);
-            tagContainer.appendChild(btn);
+            btn.innerText = tag;
+            btn.onclick = () => {
+                document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProjects(tag, search.value);
+            };
+            tagsBox.appendChild(btn);
         });
 
-        function filterByTag(tag, btn) {
+        search.oninput = () => {
+            const activeTag = document.querySelector('.tag-btn.active').innerText;
+            renderProjects(activeTag === 'All' ? 'all' : activeTag, search.value);
+        };
+
+        document.querySelector('[data-tag="all"]').onclick = (e) => {
             document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentTag = tag === 'all' ? '' : tag.toLowerCase();
-            applyFilters();
-        }
+            e.target.classList.add('active');
+            renderProjects('all', search.value);
+        };
 
-        let currentTag = '';
-        document.getElementById('search').addEventListener('input', applyFilters);
+        // Initialize
+        renderProjects();
 
-        function applyFilters() {
-            const query = document.getElementById('search').value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
-            let count = 0;
-            cards.forEach(c => {
-                const matchesTag = !currentTag || c.dataset.tags.includes(currentTag);
-                const matchesQuery = c.dataset.name.includes(query) || c.dataset.tags.includes(query);
-                const visible = matchesTag && matchesQuery;
-                c.style.display = visible ? 'block' : 'none';
-                if (visible) count++;
-            });
-            document.getElementById('counter').textContent = `Tracking ${count} of ${projectData.projects.length} artifacts`;
-        }
-        applyFilters();
-
-        // Magnetic Effect
-        document.addEventListener('mousemove', e => {
-            const cursor = document.getElementById('cursor');
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-
-            document.querySelectorAll('.btn').forEach(b => {
-                const rect = b.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width/2;
-                const y = e.clientY - rect.top - rect.height/2;
-                if (Math.hypot(x,y) < 80) b.style.transform = `translate(${x*0.4}px, ${y*0.4}px)`;
-                else b.style.transform = '';
-            });
-        });
-
-        // Scroll Animations
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        // Simple scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); });
         }, { threshold: 0.1 });
-        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
 
-        // Background Drift
+        // Subtle background drift
         window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            document.querySelectorAll('.bg-svg').forEach(s => {
-                s.style.transform = `translateY(${y * 0.1}px) rotate(${y * 0.02}deg)`;
-            });
+            const shift = window.scrollY * 0.05;
+            document.getElementById('blob-1').style.transform = `translateY(${shift}px) rotate(${shift/2}deg)`;
+            document.getElementById('blob-2').style.transform = `translateY(-${shift}px) rotate(${-shift/4}deg)`;
         });
     </script>
 </body>
